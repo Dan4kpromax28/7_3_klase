@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML uzdevums — Mana pirmā lapa</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Literata:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:       #1c1917;
+      --ink-soft:  #57534e;
+      --paper:     #faf9f7;
+      --rule:      #e7e5e4;
+      --accent:    #c2410c;
+      --accent-bg: #fff7ed;
+      --code-bg:   #1c1917;
+      --code-fg:   #fef3c7;
+      --tag-col:   #60a5fa;
+      --attr-col:  #c084fc;
+      --val-col:   #86efac;
+      --sel-col:   #67e8f9;
+      --prop-col:  #c084fc;
+      --pval-col:  #86efac;
+      --com-col:   #78716c;
+      --step-w:    760px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Literata', Georgia, serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 64px 40px 56px;
+      text-align: center;
+    }
+    .cover-label {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+    .cover h1 {
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+    .cover h1 span {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .cover p {
+      font-size: 17px;
+      color: #a8a29e;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+    .cover-steps {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cover-steps a {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #d6d3d1;
+      padding: 4px 10px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .cover-steps a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* ── WRAPPER ── */
+    .page {
+      max-width: var(--step-w);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── INTRO ── */
+    .intro {
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      margin: 40px 0;
+      background: var(--accent-bg);
+      font-size: 15px;
+      color: #44403c;
+      border-radius: 0 4px 4px 0;
+    }
+    .intro strong { color: var(--accent); }
+
+    /* ── STEP ── */
+    .step {
+      margin: 48px 0 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 36px;
+    }
+    .step-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .step-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .step h2 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* ── PROSE ── */
+    .prose { font-size: 15.5px; color: #44403c; margin: 14px 0; }
+    .prose + .prose { margin-top: 10px; }
+
+    /* ── NOTICE ── */
+    .notice {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 4px;
+      padding: 12px 18px;
+      font-size: 14.5px;
+      color: #166534;
+      margin: 16px 0;
+    }
+    .notice strong { color: #15803d; }
+
+    .warn {
+      background: var(--accent-bg);
+      border: 1px solid #fed7aa;
+      border-radius: 4px;
+      padding: 12px 18px;
+      font-size: 14.5px;
+      color: #9a3412;
+      margin: 16px 0;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-wrap {
+      margin: 20px 0;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.14);
+    }
+    .code-bar {
+      background: #292524;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .code-bar span {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #78716c;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dr { background: #ef4444; } .dy { background: #eab308; } .dg { background: #22c55e; }
+    pre {
+      background: var(--code-bg);
+      padding: 20px 22px;
+      font-family: 'DM Mono', monospace;
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: var(--code-fg);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .ln { color: #57534e; display: inline-block; min-width: 24px; margin-right: 16px; text-align: right; user-select: none; }
+    .tg  { color: var(--tag-col); }
+    .at  { color: var(--attr-col); }
+    .vl  { color: var(--val-col); }
+    .cm  { color: var(--com-col); font-style: italic; }
+    .tx  { color: var(--code-fg); }
+    .sl  { color: var(--sel-col); }
+    .pr  { color: var(--prop-col); }
+    .pv  { color: var(--pval-col); }
+
+    /* ── EXPLAIN LIST ── */
+    .explain { margin: 18px 0; }
+    .explain-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 14px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--rule);
+      font-size: 14.5px;
+    }
+    .explain-item:last-child { border-bottom: none; }
+    .explain-code {
+      font-family: 'DM Mono', monospace;
+      font-size: 12.5px;
+      background: #f5f0eb;
+      color: #c2410c;
+      padding: 2px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      align-self: start;
+      margin-top: 2px;
+    }
+    .explain-desc { color: #44403c; }
+    .explain-desc strong { color: var(--ink); font-weight: 600; }
+
+    /* ── TABLE ── */
+    .tbl-wrap { margin: 20px 0; overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    thead tr { background: var(--ink); color: var(--paper); }
+    thead th { padding: 10px 14px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; }
+    tbody td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    tbody tr:nth-child(even) td { background: #f5f3f1; }
+    tbody td:first-child { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); }
+
+    /* ── INLINE CODE ── */
+    code {
+      font-family: 'DM Mono', monospace;
+      font-size: 12.5px;
+      background: #f0ece8;
+      color: #c2410c;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider {
+      text-align: center;
+      margin: 56px 0 0;
+      padding-top: 40px;
+      border-top: 2px solid var(--ink);
+    }
+    .divider h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .divider p { font-size: 14px; color: var(--ink-soft); }
+
+    /* ── FINAL FULL CODE ── */
+    .final-code { margin-top: 24px; }
+
+    /* ── SUMMARY TABLE ── */
+    .summary { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 36px; }
+    .summary h2 { font-size: 20px; font-weight: 700; margin-bottom: 18px; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 60px;
+      border-top: 1px solid var(--rule);
+      padding: 24px 0;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: #a8a29e;
+      letter-spacing: 1px;
+    }
+
+    @media print {
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .code-wrap { box-shadow: none; border: 1px solid #ccc; }
+      pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Mācību materiāls</div>
+  <h1>HTML uzdevums —<br><span>Mana pirmā lapa</span></h1>
+  <p>Mēs veidosim lapu soli pa solim. Katrā solī tu pievieno tikai vienu jaunu lietu un uzreiz uzzini, kāpēc tā vajadzīga.</p>
+  <div class="cover-steps">
+    <a href="#solis-1">1. Skelets</a>
+    <a href="#solis-2">2. h1</a>
+    <a href="#solis-3">3. CSS</a>
+    <a href="#solis-4">4. h2</a>
+    <a href="#solis-5">5. p</a>
+    <a href="#solis-6">6. ol / li</a>
+    <a href="#solis-7">7. table</a>
+    <a href="#solis-8">8. colspan</a>
+    <a href="#solis-9">9. img</a>
+    <a href="#solis-10">10. a</a>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="intro">
+    Izveido jaunu failu ar nosaukumu <strong>index.html</strong> un sāc rakstīt kodu kopā ar šo lapu. Katrā solī ir norādīts tieši, kur pievienot jauno kodu.
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 1 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-1">
+    <div class="step-meta">
+      <span class="step-num">1. solis</span>
+      <h2>Pamata struktūra</h2>
+    </div>
+    <p class="prose">Katrs HTML dokuments sākas ar noteiktu "skeletu". Tas nav saturs — tas ir ietvars, kas pasaka pārlūkam, kā strādāt ar failu. Ieraksti šo:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>index.html</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="ln">2</span><span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="vl">"lv"</span><span class="tg">&gt;</span>
+<span class="ln">3</span><span class="tg">&lt;head&gt;</span>
+<span class="ln">4</span>    <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="tg">&gt;</span>
+<span class="ln">5</span>    <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="vl">"viewport"</span> <span class="at">content</span>=<span class="vl">"width=device-width, initial-scale=1.0"</span><span class="tg">&gt;</span>
+<span class="ln">6</span>    <span class="tg">&lt;title&gt;</span><span class="tx">Mana lapa</span><span class="tg">&lt;/title&gt;</span>
+<span class="ln">7</span><span class="tg">&lt;/head&gt;</span>
+<span class="ln">8</span><span class="tg">&lt;body&gt;</span>
+<span class="ln">9</span>
+<span class="ln">10</span><span class="tg">&lt;/body&gt;</span>
+<span class="ln">11</span><span class="tg">&lt;/html&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">&lt;!DOCTYPE html&gt;</span><span class="explain-desc">Nav tags — tā ir deklarācija. Pasaka pārlūkam: "Šis fails ir HTML." Bez tās pārlūks var rādīt lapu nepareizi.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;html lang="lv"&gt;</span><span class="explain-desc">Sāk visu dokumentu. <strong>lang="lv"</strong> norāda latviešu valodu — to izmanto tulkošanas rīki.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;head&gt;</span><span class="explain-desc">Bloks, kura saturu lietotājs neredz. Šeit raksta informāciju par lapu — kodējumu, nosaukumu, stilus.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;meta charset="UTF-8"&gt;</span><span class="explain-desc">Iestata rakstzīmju kodējumu. Bez tā ā, ē, ī, ū var parādīties kā muļķīgas zīmes.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;meta name="viewport"&gt;</span><span class="explain-desc">Pasaka pārlūkam, kā rādīt lapu mobilajā telefonā. Bez tā lapa var izskatīties ļoti maza.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;title&gt;</span><span class="explain-desc">Teksts, kas redzams pārlūka cilnē augšā. Nav redzams pašā lapā.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;body&gt;</span><span class="explain-desc">Šeit rakstās viss, ko lietotājs redz. Pagaidām tukšs.</span></div>
+    </div>
+
+    <div class="notice"><strong>Atver failu pārlūkā.</strong> Tu redzēsi tukšu lapu. Tas ir pareizi — mēs vēl neko &lt;body&gt; neesam ierakstījuši.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 2 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-2">
+    <div class="step-meta">
+      <span class="step-num">2. solis</span>
+      <h2>Virsraksts h1</h2>
+    </div>
+    <p class="prose">Tagad pievienojam pirmo redzamo elementu — galveno virsrakstu. Pievieno vienu rindu iekšā <code>&lt;body&gt;</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;body&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;body&gt;</span>
+<span class="ln">2</span>    <span class="tg">&lt;h1&gt;</span><span class="tx">Kas ir HTML valoda?</span><span class="tg">&lt;/h1&gt;</span>
+<span class="ln">3</span><span class="tg">&lt;/body&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">&lt;h1&gt;</span><span class="explain-desc"><strong>h</strong> nozīmē "heading" — virsraksts. Cipars norāda pakāpi: <strong>h1</strong> ir lielākais. Pēc tam nāk h2, h3 ... h6. Lapā drīkst būt tikai viens h1 — tas ir galvenais nosaukums. Pārlūks to automātiski rāda lielāku un treknāku.</span></div>
+    </div>
+
+    <div class="notice"><strong>Atver failu pārlūkā.</strong> Tu redzēsi lielu treknraksta virsrakstu.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 3 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-3">
+    <div class="step-meta">
+      <span class="step-num">3. solis</span>
+      <h2>CSS virsrakstam</h2>
+    </div>
+    <p class="prose">Mēs redzam virsrakstu, bet tas izskatās vienkārši. Tagad pievienojam CSS — tas nosaka krāsas un izskatu. CSS rakstāms tagā <code>&lt;style&gt;</code> iekšā <code>&lt;head&gt;</code>. Pievieno <code>&lt;style&gt;</code> bloku:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;head&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;style&gt;</span>
+<span class="ln">2</span>    <span class="sl">body</span> {
+<span class="ln">3</span>        <span class="pr">font-family</span>: <span class="pv">Arial, sans-serif</span>;
+<span class="ln">4</span>        <span class="pr">background-color</span>: <span class="pv">bisque</span>;
+<span class="ln">5</span>        <span class="pr">margin</span>: <span class="pv">0px</span>;
+<span class="ln">6</span>    }
+<span class="ln">7</span>    <span class="sl">h1</span> {
+<span class="ln">8</span>        <span class="pr">text-align</span>: <span class="pv">center</span>;
+<span class="ln">9</span>        <span class="pr">color</span>: <span class="pv">darkblue</span>;
+<span class="ln">10</span>    }
+<span class="ln">11</span><span class="tg">&lt;/style&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">body { }</span><span class="explain-desc">Stils visai lapai. Viss, kas rakstīts šeit, ietekmē visu dokumentu.</span></div>
+      <div class="explain-item"><span class="explain-code">font-family</span><span class="explain-desc">Iestata burtveidu. Pārlūks mēģinās izmantot Arial, bet ja tāda nav — jebkuru sans-serif fontu.</span></div>
+      <div class="explain-item"><span class="explain-code">background-color: bisque</span><span class="explain-desc">Lapas fona krāsa. <strong>bisque</strong> ir gaiši oranžbrūna. Krāsas var rakstīt ar nosaukumu (red, blue) vai kodu (#ff0000).</span></div>
+      <div class="explain-item"><span class="explain-code">margin: 0px</span><span class="explain-desc">Noņem pārlūka noklusēto atstarpi ap lapu, lai saturs sākas tieši no malas.</span></div>
+      <div class="explain-item"><span class="explain-code">h1 { }</span><span class="explain-desc">Stils tikai &lt;h1&gt; elementiem.</span></div>
+      <div class="explain-item"><span class="explain-code">text-align: center</span><span class="explain-desc">Centrē tekstu.</span></div>
+      <div class="explain-item"><span class="explain-code">color: darkblue</span><span class="explain-desc">Virsraksta teksta krāsa.</span></div>
+    </div>
+
+    <div class="warn">
+      Tagi kā <code>body</code>, <code>h1</code>, <code>h2</code>, <code>p</code>, <code>table</code>, <code>img</code> — CSS atrod tos pats pēc taga nosaukuma. Uzraksti <code>h1 { color: blue; }</code> — un visi &lt;h1&gt; lapā kļūst zili. Bet kad lapā ir vairāki viena veida elementi un katram jāizskatās savādāk — taga nosaukuma vien nepietiek. Tieši tam eksistē <code>class</code> un <code>id</code> — par tiem mēs runāsim 6. solī.
+    </div>
+
+    <div class="notice"><strong>Atver failu pārlūkā.</strong> Tagad lapa ir ar gaiši brūnu fonu un zilu centrētu virsrakstu.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 4 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-4">
+    <div class="step-meta">
+      <span class="step-num">4. solis</span>
+      <h2>Apakšvirsraksts h2</h2>
+    </div>
+    <p class="prose">Pievienojam apakšvirsrakstu tieši zem <code>&lt;h1&gt;</code>. Pievieno <code>&lt;h2&gt;</code> aiz <code>&lt;h1&gt;</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;body&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;h1&gt;</span><span class="tx">Kas ir HTML valoda?</span><span class="tg">&lt;/h1&gt;</span>
+<span class="ln">2</span><span class="tg">&lt;h2&gt;</span><span class="tx">Interesanti fakti par HTML</span><span class="tg">&lt;/h2&gt;</span></pre>
+    </div>
+
+    <p class="prose">Virsrakstu pakāpes veido struktūru. <code>&lt;h1&gt;</code> ir galvenais nosaukums, <code>&lt;h2&gt;</code> ir apakšsadaļas nosaukums. Tā gan cilvēki, gan meklētājprogrammas saprot lapu labāk.</p>
+
+    <p class="prose">Pievieno CSS <code>&lt;h2&gt;</code> — iekšā <code>&lt;style&gt;</code> blokā, aiz <code>h1 { }</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;style&gt;</span></div>
+      <pre><span class="ln">1</span><span class="sl">h2</span> {
+<span class="ln">2</span>    <span class="pr">text-align</span>: <span class="pv">center</span>;
+<span class="ln">3</span>    <span class="pr">color</span>: <span class="pv">steelblue</span>;
+<span class="ln">4</span>    <span class="pr">font-weight</span>: <span class="pv">normal</span>;
+<span class="ln">5</span>}</pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">font-weight: normal</span><span class="explain-desc">Noklusēti &lt;h2&gt; ir treknrakstā. Ar <strong>normal</strong> padarām to vieglāku.</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 5 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-5">
+    <div class="step-meta">
+      <span class="step-num">5. solis</span>
+      <h2>Teksta rindkopa p</h2>
+    </div>
+    <p class="prose">Rindkopa ir parastais teksts lapā. To raksta ar tagu <code>&lt;p&gt;</code>. Pievieno aiz <code>&lt;h2&gt;</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;body&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;p&gt;</span><span class="tx">HTML ir valoda, ar kuru mēs veidojam mājas lapas.</span><span class="tg">&lt;/p&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">&lt;p&gt;</span><span class="explain-desc">Ja tekstu raksta bez taga, pārlūks to parāda, bet nepiemēro nekādu formatējumu. <strong>&lt;p&gt;</strong> automātiski pievieno atstarpi virs un zem rindkopas.</span></div>
+    </div>
+
+    <p class="prose">Pievieno CSS rindkopai — iekšā <code>&lt;style&gt;</code> blokā:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;style&gt;</span></div>
+      <pre><span class="ln">1</span><span class="sl">p</span> {
+<span class="ln">2</span>    <span class="pr">margin</span>: <span class="pv">10px 40px</span>;
+<span class="ln">3</span>    <span class="pr">font-size</span>: <span class="pv">16px</span>;
+<span class="ln">4</span>    <span class="pr">line-height</span>: <span class="pv">1.6</span>;
+<span class="ln">5</span>}</pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">margin: 10px 40px</span><span class="explain-desc">Ārējā atstarpe. <strong>10px</strong> augšā un apakšā, <strong>40px</strong> pa labi un pa kreisi — lai teksts nav pielipis malai.</span></div>
+      <div class="explain-item"><span class="explain-code">font-size: 16px</span><span class="explain-desc">Teksta izmērs pikseļos.</span></div>
+      <div class="explain-item"><span class="explain-code">line-height: 1.6</span><span class="explain-desc">Atstarpe starp rindiņām. 1.6 nozīmē 1.6 reizes augstāka par burtu izmēru — padara tekstu vieglāk lasāmu.</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 6 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-6">
+    <div class="step-meta">
+      <span class="step-num">6. solis</span>
+      <h2>Numurēts saraksts</h2>
+    </div>
+    <p class="prose">Saraksts sastāv no diviem tagiem: <code>&lt;ol&gt;</code> ir viss saraksts, <code>&lt;li&gt;</code> ir katrs punkts. Pievieno aiz <code>&lt;/p&gt;</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;body&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;ol&gt;</span>
+<span class="ln">2</span>    <span class="tg">&lt;li</span> <span class="at">id</span>=<span class="vl">"pirmais_id"</span><span class="tg">&gt;</span><span class="tx">Kad mēs rakstām HTML kodu, mēs izmantojam tagus...</span><span class="tg">&lt;/li&gt;</span>
+<span class="ln">3</span>    <span class="tg">&lt;li</span> <span class="at">id</span>=<span class="vl">"otrais_id"</span><span class="tg">&gt;</span><span class="tx">HTML ir saīsinājums no "HyperText Markup Language".</span><span class="tg">&lt;/li&gt;</span>
+<span class="ln">4</span>    <span class="tg">&lt;li</span> <span class="at">id</span>=<span class="vl">"tresais_id"</span><span class="tg">&gt;</span><span class="tx">HTML lapas sastāv no dažādiem elementiem.</span><span class="tg">&lt;/li&gt;</span>
+<span class="ln">5</span><span class="tg">&lt;/ol&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">&lt;ol&gt;</span><span class="explain-desc"><strong>O</strong>rdered <strong>L</strong>ist — numurēts saraksts. Punkti parādās ar skaitļiem 1, 2, 3.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;ul&gt;</span><span class="explain-desc"><strong>U</strong>nordered <strong>L</strong>ist — nenumurēts saraksts ar punktiņiem. Mēs izmantojam &lt;ol&gt;, jo secībai ir nozīme.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;li&gt;</span><span class="explain-desc"><strong>L</strong>ist <strong>I</strong>tem — viens punkts. Darbojas gan &lt;ol&gt;, gan &lt;ul&gt; iekšā.</span></div>
+      <div class="explain-item"><span class="explain-code">id="pirmais_id"</span><span class="explain-desc">Unikāls vārds šim elementam. CSS to atrod ar <strong>#pirmais_id</strong>. Katram id lapā jābūt unikālam — kā personas kods.</span></div>
+    </div>
+
+    <p class="prose">Pievieno CSS katram punktam — iekšā <code>&lt;style&gt;</code> blokā:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;style&gt;</span></div>
+      <pre><span class="ln">1</span><span class="sl">#pirmais_id</span> { <span class="pr">color</span>: <span class="pv">red</span>;   }
+<span class="ln">2</span><span class="sl">#otrais_id</span>  { <span class="pr">color</span>: <span class="pv">green</span>; }
+<span class="ln">3</span><span class="sl">#tresais_id</span> { <span class="pr">color</span>: <span class="pv">blue</span>;  }</pre>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Veids</th><th>CSS zīme</th><th>Ietekmē</th><th>Var atkārtot?</th></tr></thead>
+        <tbody>
+          <tr><td>Tags</td><td>nav</td><td>Visus šā tipa elementus</td><td>Jā</td></tr>
+          <tr><td>.class</td><td><code>.</code></td><td>Visus ar šo klasi</td><td>Jā</td></tr>
+          <tr><td>#id</td><td><code>#</code></td><td>Tikai vienu elementu</td><td>Nē</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice"><strong>Atver failu pārlūkā.</strong> Trīs numurēti punkti, katrs savā krāsā.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 7 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-7">
+    <div class="step-meta">
+      <span class="step-num">7. solis</span>
+      <h2>Pamata tabula</h2>
+    </div>
+    <p class="prose">Tabula HTML ir veidota no rindiņām un šūnām. Viss tabulas saturs atrodas iekšā <code>&lt;table&gt;</code>. Pievieno aiz <code>&lt;/ol&gt;</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;body&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;table&gt;</span>
+<span class="ln">2</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">3</span>        <span class="tg">&lt;th&gt;</span><span class="tx">Produkts</span><span class="tg">&lt;/th&gt;</span>
+<span class="ln">4</span>        <span class="tg">&lt;th&gt;</span><span class="tx">Apraksts</span><span class="tg">&lt;/th&gt;</span>
+<span class="ln">5</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">6</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">7</span>        <span class="tg">&lt;td&gt;</span><span class="tx">Āboli</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">8</span>        <span class="tg">&lt;td&gt;</span><span class="tx">Svaigi, sarkani augļi no vietējās fermas.</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">9</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">10</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">11</span>        <span class="tg">&lt;td&gt;</span><span class="tx">Piens</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">12</span>        <span class="tg">&lt;td&gt;</span><span class="tx">Pilnpiens no bioloģiskās saimniecības.</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">13</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">14</span><span class="tg">&lt;/table&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">&lt;table&gt;</span><span class="explain-desc">Sāk tabulu. Viss tabulas saturs atrodas iekšā.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;tr&gt;</span><span class="explain-desc"><strong>T</strong>able <strong>R</strong>ow — viena horizontāla rinda. Katra rinda ir jauns &lt;tr&gt;.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;th&gt;</span><span class="explain-desc"><strong>T</strong>able <strong>H</strong>eader — virsraksta šūna. Pārlūks to automātiski padara treknu un centrētu.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;td&gt;</span><span class="explain-desc"><strong>T</strong>able <strong>D</strong>ata — parastā šūna ar datiem.</span></div>
+    </div>
+
+    <p class="prose">Pievieno CSS tabulai — iekšā <code>&lt;style&gt;</code> blokā:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;style&gt;</span></div>
+      <pre><span class="ln">1</span><span class="sl">table</span> {
+<span class="ln">2</span>    <span class="pr">width</span>: <span class="pv">80%</span>;
+<span class="ln">3</span>    <span class="pr">margin</span>: <span class="pv">20px auto</span>;
+<span class="ln">4</span>    <span class="pr">border-collapse</span>: <span class="pv">collapse</span>;
+<span class="ln">5</span>}
+<span class="ln">6</span><span class="sl">table, th, td</span> {
+<span class="ln">7</span>    <span class="pr">border</span>: <span class="pv">1px solid black</span>;
+<span class="ln">8</span>}
+<span class="ln">9</span><span class="sl">th, td</span> {
+<span class="ln">10</span>    <span class="pr">padding</span>: <span class="pv">8px 12px</span>;
+<span class="ln">11</span>}</pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">margin: 20px auto</span><span class="explain-desc"><strong>auto</strong> pa kreisi un pa labi centrē tabulu lapā.</span></div>
+      <div class="explain-item"><span class="explain-code">border-collapse: collapse</span><span class="explain-desc">Bez šī katra šūna ir ar dubultu robežu. <strong>collapse</strong> savieno robežas vienā.</span></div>
+      <div class="explain-item"><span class="explain-code">padding: 8px 12px</span><span class="explain-desc">Iekšējā atstarpe šūnā — starp tekstu un šūnas malu.</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 8 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-8">
+    <div class="step-meta">
+      <span class="step-num">8. solis</span>
+      <h2>Papildu tabulas iespējas</h2>
+    </div>
+    <p class="prose">Tagad paplašinām tabulu ar trim jaunām lietām: inline stils, <code>colspan</code> un <code>rowspan</code>. Atjaunini tabulu — pievieno jaunas rindas:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>aizvieto veco &lt;table&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;table&gt;</span>
+<span class="ln">2</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">3</span>        <span class="tg">&lt;th&gt;</span><span class="tx">Produkts</span><span class="tg">&lt;/th&gt;&lt;th&gt;</span><span class="tx">Apraksts</span><span class="tg">&lt;/th&gt;</span>
+<span class="ln">4</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">5</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">6</span>        <span class="tg">&lt;td&gt;</span><span class="tx">Āboli</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">7</span>        <span class="tg">&lt;td&gt;</span><span class="tx">Svaigi, sarkani augļi.</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">8</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">9</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">10</span>        <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"color: red;"</span><span class="tg">&gt;</span><span class="tx">Piens</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">11</span>        <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"background-color: aqua;"</span><span class="tg">&gt;</span><span class="tx">Pilnpiens.</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">12</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">13</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">14</span>        <span class="tg">&lt;td</span> <span class="at">colspan</span>=<span class="vl">"2"</span><span class="tg">&gt;</span><span class="tx">Pieejami tikai sezonā</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">15</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">16</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">17</span>        <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"text-align: center;"</span> <span class="at">rowspan</span>=<span class="vl">"2"</span><span class="tg">&gt;</span><span class="tx">Zemenes</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">18</span>        <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"text-align: center;"</span><span class="tg">&gt;</span><span class="tx">Jūnijs – Jūlijs</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">19</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">20</span>    <span class="tg">&lt;tr&gt;</span>
+<span class="ln">21</span>        <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"text-align: right;"</span><span class="tg">&gt;</span><span class="tx">Cena: 2.50 €/kg</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">22</span>    <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">23</span><span class="tg">&lt;/table&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">style="color: red;"</span><span class="explain-desc">CSS stils rakstīts tieši uz elementa. To sauc par <strong>inline stilu</strong>. Darbojas tikai uz vienu elementu — izmanto tad, kad viens elements jāizskatās savādāk nekā pārējie.</span></div>
+      <div class="explain-item"><span class="explain-code">colspan="2"</span><span class="explain-desc">Šī šūna aizņem divas kolonnas platumā. Tā kā tabula ir 2 kolonnas plata, šī rinda aizpilda visu platumu — kā apvienot šūnas Excel programmā.</span></div>
+      <div class="explain-item"><span class="explain-code">rowspan="2"</span><span class="explain-desc">Šī šūna aizņem divas rindas augstumā. Tāpēc nākamajā &lt;tr&gt; liekam tikai vienu &lt;td&gt; — vieta otrajā kolonnā jau ir aizņemta ar "Zemenes".</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 9 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-9">
+    <div class="step-meta">
+      <span class="step-num">9. solis</span>
+      <h2>Attēls</h2>
+    </div>
+    <p class="prose">Tags <code>&lt;img&gt;</code> pievieno attēlu lapā. Svarīgi: tam nav beigu taga. Pievieno aiz <code>&lt;/table&gt;</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;body&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;img</span>
+<span class="ln">2</span>    <span class="at">src</span>=<span class="vl">"https://upload.wikimedia.org/.../500px-The_Blue_Marble.jpg"</span>
+<span class="ln">3</span>    <span class="at">alt</span>=<span class="vl">"Zemes attēls no kosmosa"</span>
+<span class="ln">4</span><span class="tg">&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">src</span><span class="explain-desc"><strong>S</strong>ou<strong>rc</strong>e — attēla avots. Raksta interneta adresi vai lokāla faila nosaukumu (piemēram, <strong>src="attels.jpg"</strong>).</span></div>
+      <div class="explain-item"><span class="explain-code">alt</span><span class="explain-desc"><strong>Alt</strong>ernative text — apraksts, kas parādās, ja attēls neielādējas. To izmanto arī neredzīgo palīgprogrammas. Vienmēr jāraksta.</span></div>
+    </div>
+
+    <p class="prose">Pievieno CSS attēlam — iekšā <code>&lt;style&gt;</code> blokā:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;style&gt;</span></div>
+      <pre><span class="ln">1</span><span class="sl">img</span> {
+<span class="ln">2</span>    <span class="pr">width</span>: <span class="pv">300px</span>;
+<span class="ln">3</span>    <span class="pr">display</span>: <span class="pv">block</span>;
+<span class="ln">4</span>    <span class="pr">margin</span>: <span class="pv">20px 40px</span>;
+<span class="ln">5</span>}</pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">width: 300px</span><span class="explain-desc">Attēla platums. Augstums mainās automātiski, saglabājot proporcijas.</span></div>
+      <div class="explain-item"><span class="explain-code">display: block</span><span class="explain-desc">Pārlūks attēlus pēc noklusējuma rāda <strong>inline</strong> — kā burtu teksta rindā. <strong>block</strong> padara attēlu par bloka elementu, kas atrodas savā rindiņā.</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- STEP 10 -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="step" id="solis-10">
+    <div class="step-meta">
+      <span class="step-num">10. solis</span>
+      <h2>Teksts ar saiti</h2>
+    </div>
+    <p class="prose">Pēdējais elements — teksta rindkopa ar saiti uz citu lapu. Pievieno aiz <code>&lt;img&gt;</code>:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;body&gt;</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;div&gt;</span>
+<span class="ln">2</span>    <span class="tg">&lt;p&gt;</span><span class="tx">Šis ir attēls, kas parāda </span>
+<span class="ln">3</span>        <span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://en.wikipedia.org/wiki/Earth"</span>
+<span class="ln">4</span>           <span class="at">target</span>=<span class="vl">"_blank"</span><span class="tg">&gt;</span><span class="tx">Zemi</span><span class="tg">&lt;/a&gt;</span>
+<span class="ln">5</span>        <span class="tx"> no kosmosa.</span>
+<span class="ln">6</span>    <span class="tg">&lt;/p&gt;</span>
+<span class="ln">7</span><span class="tg">&lt;/div&gt;</span></pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">&lt;div&gt;</span><span class="explain-desc">Grupēšanas bloks. Pats par sevi nekā nerāda, bet apvieno elementus kopā, lai tos varētu stilizēt vai kārtot.</span></div>
+      <div class="explain-item"><span class="explain-code">&lt;a href="..."&gt;</span><span class="explain-desc"><strong>A</strong>nchor — saite. <strong>href</strong> norāda adresi. Teksts starp &lt;a&gt; un &lt;/a&gt; ir tas, uz ko klikšķina lietotājs.</span></div>
+      <div class="explain-item"><span class="explain-code">target="_blank"</span><span class="explain-desc">Atver saiti jaunā pārlūka cilnē. Bez tā pārlūks aizvērtu pašreizējo lapu.</span></div>
+    </div>
+
+    <p class="prose">Pievieno CSS saitei — iekšā <code>&lt;style&gt;</code> blokā:</p>
+
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>iekšā &lt;style&gt;</span></div>
+      <pre><span class="ln">1</span><span class="sl">a</span> {
+<span class="ln">2</span>    <span class="pr">color</span>: <span class="pv">darkblue</span>;
+<span class="ln">3</span>    <span class="pr">text-decoration</span>: <span class="pv">underline</span>;
+<span class="ln">4</span>}</pre>
+    </div>
+
+    <div class="explain">
+      <div class="explain-item"><span class="explain-code">text-decoration: underline</span><span class="explain-desc">Saites parasti rāda pasvītrotas. Pasvītrošana palīdz lietotājam saprast, ka tas ir klikšķināms.</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- FULL CODE -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="divider">
+    <h2>Gatavais kods — viss kopā</h2>
+    <p>Pārliecinies, ka tavā index.html fails izskatās tieši tā.</p>
+  </div>
+
+  <div class="final-code">
+    <div class="code-wrap">
+      <div class="code-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span>index.html — pilnais kods</span></div>
+      <pre><span class="ln">1</span><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="ln">2</span><span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="vl">"lv"</span><span class="tg">&gt;</span>
+<span class="ln">3</span><span class="tg">&lt;head&gt;</span>
+<span class="ln">4</span>    <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="tg">&gt;</span>
+<span class="ln">5</span>    <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="vl">"viewport"</span> <span class="at">content</span>=<span class="vl">"width=device-width, initial-scale=1.0"</span><span class="tg">&gt;</span>
+<span class="ln">6</span>    <span class="tg">&lt;title&gt;</span><span class="tx">Mana lapa</span><span class="tg">&lt;/title&gt;</span>
+<span class="ln">7</span>    <span class="tg">&lt;style&gt;</span>
+<span class="ln">8</span>        <span class="sl">body</span>  { <span class="pr">font-family</span>: <span class="pv">Arial, sans-serif</span>; <span class="pr">background-color</span>: <span class="pv">bisque</span>; <span class="pr">margin</span>: <span class="pv">0px</span>; }
+<span class="ln">9</span>        <span class="sl">h1</span>    { <span class="pr">text-align</span>: <span class="pv">center</span>; <span class="pr">color</span>: <span class="pv">darkblue</span>; }
+<span class="ln">10</span>        <span class="sl">h2</span>    { <span class="pr">text-align</span>: <span class="pv">center</span>; <span class="pr">color</span>: <span class="pv">steelblue</span>; <span class="pr">font-weight</span>: <span class="pv">normal</span>; }
+<span class="ln">11</span>        <span class="sl">p</span>     { <span class="pr">margin</span>: <span class="pv">10px 40px</span>; <span class="pr">font-size</span>: <span class="pv">16px</span>; <span class="pr">line-height</span>: <span class="pv">1.6</span>; }
+<span class="ln">12</span>        <span class="sl">#pirmais_id</span> { <span class="pr">color</span>: <span class="pv">red</span>;   }
+<span class="ln">13</span>        <span class="sl">#otrais_id</span>  { <span class="pr">color</span>: <span class="pv">green</span>; }
+<span class="ln">14</span>        <span class="sl">#tresais_id</span> { <span class="pr">color</span>: <span class="pv">blue</span>;  }
+<span class="ln">15</span>        <span class="sl">table</span> { <span class="pr">width</span>: <span class="pv">80%</span>; <span class="pr">margin</span>: <span class="pv">20px auto</span>; <span class="pr">border-collapse</span>: <span class="pv">collapse</span>; }
+<span class="ln">16</span>        <span class="sl">table, th, td</span> { <span class="pr">border</span>: <span class="pv">1px solid black</span>; }
+<span class="ln">17</span>        <span class="sl">th, td</span> { <span class="pr">padding</span>: <span class="pv">8px 12px</span>; }
+<span class="ln">18</span>        <span class="sl">img</span>   { <span class="pr">width</span>: <span class="pv">300px</span>; <span class="pr">display</span>: <span class="pv">block</span>; <span class="pr">margin</span>: <span class="pv">20px 40px</span>; }
+<span class="ln">19</span>        <span class="sl">a</span>     { <span class="pr">color</span>: <span class="pv">darkblue</span>; <span class="pr">text-decoration</span>: <span class="pv">underline</span>; }
+<span class="ln">20</span>    <span class="tg">&lt;/style&gt;</span>
+<span class="ln">21</span><span class="tg">&lt;/head&gt;</span>
+<span class="ln">22</span><span class="tg">&lt;body&gt;</span>
+<span class="ln">23</span>
+<span class="ln">24</span>    <span class="tg">&lt;h1&gt;</span><span class="tx">Kas ir HTML valoda?</span><span class="tg">&lt;/h1&gt;</span>
+<span class="ln">25</span>    <span class="tg">&lt;h2&gt;</span><span class="tx">Interesanti fakti par HTML</span><span class="tg">&lt;/h2&gt;</span>
+<span class="ln">26</span>    <span class="tg">&lt;p&gt;</span><span class="tx">HTML ir valoda, ar kuru mēs veidojam mājas lapas.</span><span class="tg">&lt;/p&gt;</span>
+<span class="ln">27</span>
+<span class="ln">28</span>    <span class="tg">&lt;ol&gt;</span>
+<span class="ln">29</span>        <span class="tg">&lt;li</span> <span class="at">id</span>=<span class="vl">"pirmais_id"</span><span class="tg">&gt;</span><span class="tx">Kad mēs rakstām HTML kodu...</span><span class="tg">&lt;/li&gt;</span>
+<span class="ln">30</span>        <span class="tg">&lt;li</span> <span class="at">id</span>=<span class="vl">"otrais_id"</span><span class="tg">&gt;</span><span class="tx">HTML ir saīsinājums no "HyperText Markup Language".</span><span class="tg">&lt;/li&gt;</span>
+<span class="ln">31</span>        <span class="tg">&lt;li</span> <span class="at">id</span>=<span class="vl">"tresais_id"</span><span class="tg">&gt;</span><span class="tx">HTML lapas sastāv no dažādiem elementiem.</span><span class="tg">&lt;/li&gt;</span>
+<span class="ln">32</span>    <span class="tg">&lt;/ol&gt;</span>
+<span class="ln">33</span>
+<span class="ln">34</span>    <span class="tg">&lt;table&gt;</span>
+<span class="ln">35</span>        <span class="tg">&lt;tr&gt;&lt;th&gt;</span><span class="tx">Produkts</span><span class="tg">&lt;/th&gt;&lt;th&gt;</span><span class="tx">Apraksts</span><span class="tg">&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="ln">36</span>        <span class="tg">&lt;tr&gt;&lt;td&gt;</span><span class="tx">Āboli</span><span class="tg">&lt;/td&gt;&lt;td&gt;</span><span class="tx">Svaigi augļi.</span><span class="tg">&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="ln">37</span>        <span class="tg">&lt;tr&gt;</span>
+<span class="ln">38</span>            <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"color:red"</span><span class="tg">&gt;</span><span class="tx">Piens</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">39</span>            <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"background-color:aqua"</span><span class="tg">&gt;</span><span class="tx">Pilnpiens.</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">40</span>        <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">41</span>        <span class="tg">&lt;tr&gt;&lt;td</span> <span class="at">colspan</span>=<span class="vl">"2"</span><span class="tg">&gt;</span><span class="tx">Pieejami tikai sezonā</span><span class="tg">&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="ln">42</span>        <span class="tg">&lt;tr&gt;</span>
+<span class="ln">43</span>            <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"text-align:center"</span> <span class="at">rowspan</span>=<span class="vl">"2"</span><span class="tg">&gt;</span><span class="tx">Zemenes</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">44</span>            <span class="tg">&lt;td</span> <span class="at">style</span>=<span class="vl">"text-align:center"</span><span class="tg">&gt;</span><span class="tx">Jūnijs – Jūlijs</span><span class="tg">&lt;/td&gt;</span>
+<span class="ln">45</span>        <span class="tg">&lt;/tr&gt;</span>
+<span class="ln">46</span>        <span class="tg">&lt;tr&gt;&lt;td</span> <span class="at">style</span>=<span class="vl">"text-align:right"</span><span class="tg">&gt;</span><span class="tx">Cena: 2.50 €/kg</span><span class="tg">&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="ln">47</span>    <span class="tg">&lt;/table&gt;</span>
+<span class="ln">48</span>
+<span class="ln">49</span>    <span class="tg">&lt;img</span>
+<span class="ln">50</span>        <span class="at">src</span>=<span class="vl">"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/500px-The_Blue_Marble_%28remastered%29.jpg"</span>
+<span class="ln">51</span>        <span class="at">alt</span>=<span class="vl">"Zemes attēls no kosmosa"</span>
+<span class="ln">52</span>    <span class="tg">&gt;</span>
+<span class="ln">53</span>
+<span class="ln">54</span>    <span class="tg">&lt;div&gt;</span>
+<span class="ln">55</span>        <span class="tg">&lt;p&gt;</span><span class="tx">Šis ir attēls, kas parāda </span><span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://en.wikipedia.org/wiki/Earth"</span> <span class="at">target</span>=<span class="vl">"_blank"</span><span class="tg">&gt;</span><span class="tx">Zemi</span><span class="tg">&lt;/a&gt;</span><span class="tx"> no kosmosa.</span><span class="tg">&lt;/p&gt;</span>
+<span class="ln">56</span>    <span class="tg">&lt;/div&gt;</span>
+<span class="ln">57</span>
+<span class="ln">58</span><span class="tg">&lt;/body&gt;</span>
+<span class="ln">59</span><span class="tg">&lt;/html&gt;</span></pre>
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary">
+    <h2>Soļu secība — kopsavilkums</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Solis</th><th>Ko pievienojām HTML</th><th>Ko pievienojām CSS</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>HTML skelets</td><td>—</td></tr>
+          <tr><td>2</td><td><code>&lt;h1&gt;</code> virsraksts</td><td>—</td></tr>
+          <tr><td>3</td><td>—</td><td><code>body</code> un <code>h1</code> stils</td></tr>
+          <tr><td>4</td><td><code>&lt;h2&gt;</code> apakšvirsraksts</td><td><code>h2</code> stils</td></tr>
+          <tr><td>5</td><td><code>&lt;p&gt;</code> rindkopa</td><td><code>p</code> stils</td></tr>
+          <tr><td>6</td><td><code>&lt;ol&gt;</code> saraksts ar <code>id</code></td><td><code>#id</code> krāsas</td></tr>
+          <tr><td>7</td><td><code>&lt;table&gt;</code> pamata tabula</td><td><code>table</code>, <code>th</code>, <code>td</code> stils</td></tr>
+          <tr><td>8</td><td><code>colspan</code>, <code>rowspan</code>, inline stils</td><td>—</td></tr>
+          <tr><td>9</td><td><code>&lt;img&gt;</code> attēls</td><td><code>img</code> stils</td></tr>
+          <tr><td>10</td><td><code>&lt;div&gt;</code> un <code>&lt;a&gt;</code> saite</td><td><code>a</code> stils</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>HTML uzdevums &nbsp;&mdash;&nbsp; Mana pirmā lapa <br> Daniels Balika <br> using Claude</footer>
+
+</div>
+</body>
+</html>
